@@ -113,13 +113,6 @@ class Andor_Camera_Driver(Connectable):
         if self.is_cooler_on():
              self.logger.info("Cooler is on, turning off cooler before disconnecting...")
              self.set_cooler_off()
-        temp=self.get_temperature()
-        if temp < -20:
-            self.logger.info("Too cold to safely shut down, waiting...")
-        while temp < -20:
-            self.logger.info(f"T={temp}")
-            temp=self.get_temperature()
-            time.sleep(10)
 
         ret = self.camera.ShutDown()
         self.handle_return(ret_value=ret)
